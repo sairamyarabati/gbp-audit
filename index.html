@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ProfileCheck • Google Business Profile audit by Digital HiFi</title>
+    <meta
+      name="description"
+      content="An open-source google business profile audit by Digital HiFi. Run it in your browser, without an account."
+    />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/base.css" />
+    <style>
+      :root {
+        --accent: #08765f;
+        --deep: #05513f;
+        --wash: #e3f6ef;
+      }
+    </style>
+    <link rel="stylesheet" href="src/style.css" />
+    <script defer src="src/common.js"></script>
+    <script defer src="src/ui.js"></script>
+    <script defer src="src/store.js"></script>
+    <script defer src="src/core.js"></script>
+    <script defer src="src/app.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap between">
+        <div class="line brand">
+          <img alt="" src="assets/icon.svg" />
+          <div>
+            ProfileCheck<small>by <b>Digital HiFi</b></small>
+          </div>
+        </div>
+        <div class="line headtools">
+          <span id="saveInfo">Local workspace</span
+          ><button class="ghost" id="data" aria-label="Workspace data" data-icon="db">
+            <span class="compact-hide">Data</span>
+          </button>
+          <button id="help" aria-label="Quick guide" data-icon="help">
+            <span class="compact-hide">Guide</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="warning" role="alert" hidden></div>
+    <noscript>Enable JavaScript to use this tool.</noscript>
+    <main class="wrap">
+      <div class="between intro">
+        <div>
+          <h1>Business profile audit</h1>
+          <p>Review a Google Business Profile and prioritise the next fixes.</p>
+        </div>
+        <div class="row">
+          <button id="csv" data-icon="download">CSV</button>
+          <button id="printReport" data-icon="print">Print / PDF</button>
+          <button class="primary" id="new" data-icon="plus">New profile</button>
+        </div>
+      </div>
+      <div class="audit-layout">
+        <aside class="stack">
+          <section class="panel">
+            <div class="pad">
+              <div class="between">
+                <label for="profiles" class="eyebrow">Business</label>
+                <button id="edit" class="plain compact" data-icon="edit">Edit</button>
+              </div>
+              <select aria-label="Business" id="profiles"></select>
+              <div id="details" class="small row"></div>
+            </div>
+            <div id="score" aria-live="polite"></div>
+            <div class="pad">
+              <div id="breakdown" class="stack"></div>
+              <hr />
+              <div class="between">
+                <button class="plain" id="history" data-icon="clock">History</button>
+                <button class="compact" id="snapshot" data-icon="pin">Save snapshot</button>
+              </div>
+            </div>
+          </section>
+          <section class="panel pad" id="urgent"></section>
+        </aside>
+        <section class="panel sheet">
+          <div class="between pad">
+            <h2>Review checklist</h2>
+            <div class="tabs" id="tabs" aria-label="Filter checks"></div>
+          </div>
+          <div id="checks"></div>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap between">
+      <span
+        >© 2026
+        <a href="https://digitalhifi.com/" target="_blank" rel="noopener noreferrer">Digital HiFi</a> ·
+        Open source · MIT</span
+      >
+      <span>Google Business Profile audit · v1.0.0</span>
+    </footer>
+    <div id="print" class="print-only"></div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="between">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" class="square ghost" aria-label="Close" data-icon="close"></button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <template id="instructions">
+      <p>
+        This is a manual review. Open the listing and check the details against the actual business. No
+        Google login or data connection is used.
+      </p>
+      <ol>
+        <li>
+          Add a profile. Use Service area when customers do not visit the business address. Hybrid
+          profiles serve customers at the location and elsewhere.
+        </li>
+        <li>
+          Mark each item as Pass, Fix or N/A. Select the same answer again to clear it. Add evidence or
+          an owner under Notes.
+        </li>
+        <li>
+          Points reflect editorial priorities. Score = passed points ÷ applicable points. Unchecked items
+          earn zero. N/A is excluded. This is not a Google metric or a ranking prediction.
+        </li>
+        <li>
+          Save a snapshot before editing for the next visit. Compare snapshots in History or print the
+          current report.
+        </li>
+      </ol>
+      <p>
+        Changes are stored in this browser. Use Data for backups. Digital HiFi is independent of Google.
+      </p>
+      <a href="https://support.google.com/business/answer/7091" target="_blank" rel="noopener noreferrer"
+        >Google’s local profile guidance</a
+      >
+    </template>
+  </body>
+</html>

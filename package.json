@@ -1,0 +1,15 @@
+{
+  "name": "gbp-audit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Google Business Profile audit by Digital HiFi",
+  "author": "Digital HiFi (https://digitalhifi.com)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node qa/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
+  }
+}
